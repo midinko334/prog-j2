@@ -19,7 +19,7 @@ while(hardloop==1){
   printf("問題の難易度を選択(0:簡単　1:普通　2:難しい):");
   scanf("%s%c",&inputhard,&dum);
   hard=inputhard[0]-'0';
-  if(hard<=2){
+  if(hard<=4){
     hardloop=0;
     }
   else{
@@ -44,29 +44,30 @@ while(miss==0){
   system("clear");
   sisoku=rand()%4;
   hani=1;
+  if(hard==0) hani=5;
   if(sisoku==0){
-    for(int i=0;i<=hard;i++) hani=hani*128;
-    kou1=rand()%hani+1;
-    kou2=rand()%hani+1;
+    for(int i=0;i<hard;i++) hani=hani*128;
+    kou1=rand()%hani+5;
+    kou2=rand()%hani+5;
     coanswer=kou1+kou2;
     }
   else if(sisoku==1){
-    for(int i=0;i<=hard;i++) hani=hani*64;
-    kou1=rand()%hani+1;
-    kou2=rand()%hani+1;
+    for(int i=0;i<hard;i++) hani=hani*64;
+    kou1=rand()%hani+5;
+    kou2=rand()%hani+5;
     kou1=kou1+kou2;
     coanswer=kou1-kou2;
     }
   else if(sisoku==2){
-    for(int i=0;i<=hard;i++) hani=hani*16;
-    kou1=rand()%hani+1;
-    kou2=rand()%hani+1;
+    for(int i=0;i<hard;i++) hani=hani*32;
+    kou1=rand()%hani+5;
+    kou2=rand()%hani+5;
     coanswer=kou1*kou2;
     }
   else if(sisoku==3){
-    for(int i=0;i<=hard;i++) hani=hani*8;
-    kou1=rand()%hani+1;
-    kou2=rand()%hani+1;
+    for(int i=0;i<hard;i++) hani=hani*16;
+    kou1=rand()%hani+5;
+    kou2=rand()%hani+5;
     kou1=kou1*kou2;
     coanswer=kou1/kou2;
     }
