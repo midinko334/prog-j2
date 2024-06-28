@@ -2,7 +2,7 @@
 #include <unistd.h>
 
 void test(unsigned int num[32]){
-  for(int k=0;k<32;k++) if((num[k]<=0)&&(num[k]<=9)) printf("%d",num[k]);
+  for(int k=0;k<32;k++) if((num[k]>=0)&&(num[k]<=9)) printf("%d",num[k]);
   printf("\n");
 }
 
@@ -40,9 +40,9 @@ int main(){
     h2=1;
     h8=1;
     h10=1;
-    test(num2);
-    test(num8);
-    test(num10);
+//    test(num2);
+//    test(num8);
+//    test(num10);
     while (num10[31-k10]==-1){
       k10++;
     }
@@ -62,10 +62,22 @@ int main(){
       else rev2[j]=num2[31-j-k2];
     }
 
-    test(rev2);
-    test(rev8);
-    test(rev10);
-    sleep(5);
+//    test(rev2);
+//    test(rev8);
+//    test(rev10);
+//    sleep(5);
+
+    for(int k=0;k<32;k++){
+      if(num2[k]!=rev2[k]) flag=0;
+      if(num8[k]!=rev8[k]) flag=0;
+      if(num10[k]!=rev10[k]) flag=0;
+    }
+    if(flag==1){
+      test(num2);
+      test(num8);
+      test(num10);
+    }
+    flag=1;
   }
 
 }
