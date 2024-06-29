@@ -40,9 +40,7 @@ int main(){
     h2=1;
     h8=1;
     h10=1;
-//    test(num2);
-//    test(num8);
-//    test(num10);
+
     while (num10[31-k10]==-1){
       k10++;
     }
@@ -62,10 +60,13 @@ int main(){
       else rev2[j]=num2[31-j-k2];
     }
 
+//    test(num2);
+//    test(num8);
+//    test(num10);
 //    test(rev2);
 //    test(rev8);
 //    test(rev10);
-//    sleep(5);
+//    sleep(2);
 
     for(int k=0;k<32;k++){
       if(num2[k]!=rev2[k]) flag=0;
@@ -78,6 +79,7 @@ int main(){
       test(num10);
     }
     flag=1;
+    k2=0;k8=0;k10=0;
   }
 
 }
