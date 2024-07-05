@@ -30,15 +30,17 @@ int main(){
 void sum(int num){
 //各桁の和の処理
   int sumX=0;
-  for(int i=1;i<=max;i=i*10) sumX=sumX+num/i%10;
+  int i;
+  for(i=1;i<=max;i=i*10) sumX=sumX+num/i%10;
   printf("total:%d\n",sumX);
 }
 
 void rev(int num){
 //逆順の処理
   int uflag=0;
+  int j;
   printf("rev_num:");
-  for(int j=1;j<=num;j=j*10){
+  for(j=1;j<=num;j=j*10){
     if(num/j%10!=0) uflag=1;
     if(uflag) printf("%d",num/j%10);
   }

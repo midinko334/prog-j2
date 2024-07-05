@@ -2,7 +2,7 @@
 
 int main(){
 
-  int num,wsum=0,bsum=0,wsum2=0;
+  int num,wsum=0,bsum=0,tmp=0;
 
   printf("(1)\n");
   for(int num=0;num<50;num++){
@@ -21,7 +21,7 @@ int main(){
       wsum=wsum+i;
       bsum=bsum+i+1;
     }
-    if((bsum<=100)&&(wsum>wsum2)) wsum2=wsum;
+    if((bsum<=100)&&(wsum>tmp)) tmp=wsum;
     wsum=0;
     bsum=0;
   }
