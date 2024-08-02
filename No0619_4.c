@@ -25,6 +25,6 @@ int main(){
     wsum=0;
     bsum=0;
   }
-  printf("white:%d\n",wsum2);
+  printf("white:%d\n",tmp);
 
 }
