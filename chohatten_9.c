@@ -29,7 +29,7 @@ int main(){
   for(int i=0;i<KETA+1;i++) check[i]=0;
   for(int i=0;i<KETA+1;i++) correct[i]=0;
 
-  for(int i=3;i<KETA;i++) zentai*=36;
+  for(int i=3+1;i<KETA;i++) zentai*=36;
 
   while(flag){
 //0~25→ 'a'~'z'、26~35→ '0'~'9'に変換し、check[]に入れる
