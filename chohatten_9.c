@@ -18,12 +18,12 @@ int main(){
 
   char passwd[14];
   passmake(passwd);
-  printf("%s\n",passwd);
+//  printf("%s\n",passwd);
 
-  char input[13+1],flag=1,coflag=0,kind=0,check[13+1],correct[13+1];
-  unsigned long long int zentai=1,sintyoku=1;
-  unsigned int sttsec,endsec;
-  sttsec=(unsigned)time(NULL);
+//初期化
+  char input[13+1],flag=1,coflag=0,kind=0,check[13+1],correct[13+1],timeflag=0;
+  unsigned long long int zentai=1,sintyoku=1,sttsec,endsec;
+  sttsec=(unsigned long long)time(NULL);
   for(int i=0;i<14;i++) input[i]=0;
   for(int i=0;i<14;i++) check[i]=0;
   for(int i=0;i<14;i++) correct[i]=0;
@@ -31,7 +31,7 @@ int main(){
   for(int i=0;i<13-3;i++) zentai*=36;
 
   while(flag){
-
+//0~25→ 'a'~'z'、26~35→ '0'~'9'に変換し、check[]に入れる
     for(int i=0;i<13;i++){
       if(input[i]>=0&&input[i]<26) check[i]=input[i]+'a';
       else if(kind>=26&&kind<26+10) check[i]=input[i]-26+'0';
@@ -41,13 +41,17 @@ int main(){
     for(int i=0;i<13;i++) if(check[i]!=passwd[i]) coflag=0;
     if(coflag) for(int i=0;i<13;i++) correct[i]=check[i];
 
-    if(input[3]>35){
-      endsec=(unsigned)time(NULL);
+//残り時間を推定する
+    if(input[3]==35&&timeflag==0){
+      endsec=(unsigned long long)time(NULL);
       system("clear");
-      printf("経過時間:%d(sec)\n残り時間推定:%d(sec)\n",endsec-sttsec,(endsec-sttsec)*(zentai/sintyoku)-(endsec-sttsec));
+      printf("経過時間:%d(sec)\n残り時間推定:%ld(sec),%ld(hour)\n",endsec-sttsec,(endsec-sttsec)*(zentai/sintyoku),(endsec-sttsec)*(zentai/sintyoku)/3600);
       sintyoku++;
+      timeflag=1;
     }
+    else if(input[3]!=35&&timeflag) timeflag=0;
 
+//input[]を1ずつ増やし、繰り上がる場合繰り上がる
     for(int i=0;i<12;i++) if(input[i]>35){
       input[i+1]++;
       input[i]=0;
@@ -59,7 +63,7 @@ int main(){
 //    printf("%s\n",check);
   }
 
-  endsec=(unsigned)time(NULL);
+  endsec=(unsigned long long)time(NULL);
   printf("%s,%dsec\n",correct,endsec-sttsec);
 
 }
