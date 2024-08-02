@@ -35,7 +35,7 @@ int main(){
 //0~25→ 'a'~'z'、26~35→ '0'~'9'に変換し、check[]に入れる
     for(int i=0;i<KETA;i++){
       if(input[i]>=0&&input[i]<26) check[i]=input[i]+'a';
-      else if(kind>=26&&kind<26+10) check[i]=input[i]-26+'0';
+      else if(input[i]>=26&&input[i]<26+10) check[i]=input[i]-26+'0';
     }
 
     coflag=1;
