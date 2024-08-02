@@ -7,7 +7,7 @@ int main(){
 
   srand((unsigned)time(NULL));
   char letter,kind;
-  char pass[9];
+  char pass[8+1];
   int deme[38];
   for(int i=0;i<38;i++) deme[i]=0;
 
