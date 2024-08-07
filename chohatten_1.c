@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#define NOD 100000
+#define VOL 100
+#define NO 100000
 #define VOLNO 10000000
 
 int takarakuji(int vol, int no);
@@ -19,9 +20,9 @@ int main(void)
   scanf("%d",&n);
 
   for(int i=0;i<n;i++){
-    atai=(rand()%(VOLNO/n))+i*(VOLNO/n);
-    vol=atai/NOD+1;
-    no=atai%NOD+NOD;
+    atai=rand()%VOLNO;
+    vol=atai/NO+1;
+    no=atai%NO+NO;
     printf("vol:%4d , no:%7d\n",vol,no);
     money = money+takarakuji(vol,no);
   }

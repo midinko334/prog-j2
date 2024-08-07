@@ -46,7 +46,7 @@ int main(){
     if(input[3]==0&&timeflag==0){
       endsec=(unsigned long long)time(NULL);
       system("clear");
-      printf("経過時間:%lld(sec)\n残り時間推定:%lld(sec),%lld(hour)\n",endsec-sttsec,(endsec-sttsec)*(zentai/sintyoku),(endsec-sttsec)*(zentai/sintyoku)/3600);
+      printf("経過時間:%d(sec)\n残り時間推定:%ld(sec),%ld(hour),%ld(year)\n",endsec-sttsec,(endsec-sttsec)*(zentai/sintyoku),(endsec-sttsec)*(zentai/sintyoku)/3600,(endsec-sttsec)*(zentai/sintyoku)/3600/24/365);
       sintyoku++;
       timeflag=1;
     }
@@ -65,6 +65,6 @@ int main(){
   }
 
   endsec=(unsigned long long)time(NULL);
-  printf("%s,%lldsec\n",correct,endsec-sttsec);
+  printf("%s,%dsec\n",correct,endsec-sttsec);
 
 }
