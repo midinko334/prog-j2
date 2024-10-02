@@ -1,7 +1,10 @@
-takarakuji.o{
-  No0524_*
-  chohatten_1.c
-}
-star_space.o{
-  No0522_*
-}
+### takarakuji.o{
+###   No0524_*
+###   chohatten_1.c
+### }
+### star_space.o{
+###   No0522_*
+### }
+### covid-199.h{
+###   No1002_*
+### }
