@@ -88,7 +88,8 @@ void wordreplace(char str[]){
 
 
 void wordreplace2(char str[]){
-  char* array,command;
+  char* array;
+  char* command;
   char word[]="GTACA";
   char replace[]="AAA";
   char file[32]; for(int i=0;i<32;i++) file[i]=0;
