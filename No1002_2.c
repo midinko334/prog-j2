@@ -64,8 +64,8 @@ void wordcheck(char str[]){
 }
 
 void wordreplace(char str[]){
-  char word[]="Dragon";
-  char replace[]="Hippopotamus";
+  char word[]="GTACA";
+  char replace[]="AAA";
   int nagasa=0,flag=0,count=0;
   for(nagasa=0;word[nagasa]!='\0';nagasa++);
   nagasa--;
