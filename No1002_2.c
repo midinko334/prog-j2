@@ -93,7 +93,8 @@ void wordreplace2(char str[]){
   char word[]="GTACA";
   char replace[]="AAA";
   char file[32]; for(int i=0;i<32;i++) file[i]=0;
-  int nagasa=0,flag=0,count=0,suc=1,dum=-1,enterkesi,youso=0,max=0,rep=0;
+  int nagasa=0,flag=0,count=0,suc=1,dum=-1,youso=0,max=0,rep=0;
+  char enterkesi;
   int m=0;
   for(nagasa=0;word[nagasa]!='\0';nagasa++);
   nagasa--;
@@ -109,12 +110,13 @@ void wordreplace2(char str[]){
 
   printf("filename:");
   scanf("%s%c",file,&enterkesi);
-  sprintf(command,"ls %s",file);
+  sprintf(command,"ls %s 2> totemoiranaisakujyoyoteinofile.dum",file);
   dum=system(command);
+  system("rm totemoiranaisakujyoyoteinofile.dum");
 
 //  printf("%d",dum);
 
-  if(dum==0){
+  if(!dum){
     char ans=0;
     printf("%s already exists.\nAre you sure you want to replace it?(y/n)",file);
     scanf("%c",&ans);
@@ -144,6 +146,7 @@ void wordreplace2(char str[]){
   if(suc){
     sprintf(command,"echo %s > %s",array,file);
     system(command);
+    printf("create %s",file);
   }
   if(!suc) printf("Abort.\n");
 
