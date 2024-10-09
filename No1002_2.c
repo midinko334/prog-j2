@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 #include "covid-199.h"
 
@@ -9,11 +10,41 @@ void wordreplace2(char str[]);
 
 int main(){
 
-  int max=0;
-  char gene[]=COVID;
+  char filename[256],enterkesi; for (int i=0;i<256;i++) filename[i]=0;
+  printf("inputfilename:");
+  scanf("%s%c",filename,&enterkesi);
+  FILE *fp;
+  char *gene;
+  char buf[256];
+  fp = fopen(filename, "r");
+  int fsize=0;
+  if(fp==NULL) {
+    printf("file open error.\n");
+    exit(1);
+  }
+
+  /* ファイルサイズの取得 */
+  fseek(fp, 0L, SEEK_END);
+  fsize = ftell(fp);
+  
+  /* メモリの動的確保 */
+  gene = (char *)malloc(sizeof(char) * (fsize+1));
+
+  /* シーク位置をファイルの先頭に戻す */
+  fseek(fp, 0L, SEEK_SET);
+
+  /* ファイルからデータを読み込む */
+  gene[0] = '\0';
+  while (fgets(buf, sizeof(buf), fp) != NULL) {
+    strncat(gene, buf, strlen(buf) + 1);
+  }
+
+
+
+//  char gene[]=COVID;
 
 //  printf("(1)\n");
-  for(max=0;gene[max]!='\0';max++);
+//  for(max=0;gene[max]!='\0';max++);
 //  printf("%d\n",max);
 
 /*  printf("(2)\n");
@@ -42,6 +73,7 @@ int main(){
   printf("(6)\n");
   wordreplace2(gene);
 
+  fclose(fp);
 
 }
 
@@ -108,7 +140,7 @@ void wordreplace2(char str[]){
    abort();
   }
 
-  printf("filename:");
+  printf("outputfilename:");
   scanf("%s%c",file,&enterkesi);
   sprintf(command,"ls %s 2> totemoiranaisakujyoyoteinofile.dum",file);
   dum=system(command);
