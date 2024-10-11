@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "covid-199.h"
 
 void wordcheck(char str[]);
 void wordreplace(char str[]);
