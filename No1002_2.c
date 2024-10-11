@@ -175,7 +175,8 @@ void wordreplace2(char str[]){
   }
 
   if(suc){
-    sprintf(command,"echo %s > %s",array,file);
+    array[m]='\0';
+    sprintf(command,"echo \"%s\" > \"%s\"",array,file);
     system(command);
     printf("create %s",file);
   }
