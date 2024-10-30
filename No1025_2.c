@@ -19,7 +19,7 @@ int main(){
   for(int j=0;j<11;j++) input[j]=0;
 
   for(int i=0;i<NUM;i++){
-    printf("%d人目:",i+1);
+    printf("%d人目:",i);
     scanf("%s%c",input,&dum);
     for(int j=0,t=0;j<11;j++){
       if(input[t]=='-') j--;
