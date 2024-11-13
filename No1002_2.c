@@ -39,38 +39,11 @@ int main(){
   }
 
 
-
-//  char gene[]=COVID;
-
-//  printf("(1)\n");
-//  for(max=0;gene[max]!='\0';max++);
-//  printf("%d\n",max);
-
-/*  printf("(2)\n");
-  printf("%c\n",gene[100-1]);
-
-  printf("(3)\n");
-  printf("%c\n",gene[max-100-1]);
-
-  printf("(4)\n");
-  int A=0,T=0,G=0,C=0;
-  for(int j=0;j<max;j++){
-    if(gene[j]=='A') A++;
-    else if(gene[j]=='T') T++;
-    else if(gene[j]=='G') G++;
-    else if(gene[j]=='C') C++;
-  }
-  printf("A:%d,%lf%\n",A,A/(double)max*100);
-  printf("T:%d,%lf%\n",T,T/(double)max*100);
-  printf("G:%d,%lf%\n",G,G/(double)max*100);
-  printf("C:%d,%lf%\n",C,C/(double)max*100);
-*/
-
   printf("(5)\n");
   wordcheck(gene);
 
   printf("(6)\n");
-  wordreplace2(gene);
+  wordreplace(gene);
 
   fclose(fp);
 
@@ -186,14 +159,3 @@ void wordreplace2(char str[]){
 
 }
 
-
-/*    if(flag){
-      sprintf(command,"echo %s >> %s",replace,file);
-      system(command);
-      i+=nagasa;
-    }
-    else{
-      sprintf(command,"echo %c >> %s",str[i],file);
-      system(command);
-    }
-*/
