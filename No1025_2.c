@@ -32,7 +32,7 @@ int main(){
     printf("何人目を表示する？(0で終了):");
     scanf("%d",&people);
     if(people>0&&people<=NUM) output(bango,people-1);
-    else if(people) printf("warning:%d人目は存在しません\n");
+    else if(people) printf("warning:%d人目は存在しません\n",people-1);
   }
 
 }

@@ -17,10 +17,10 @@ int main(){
   }
 
   pass=(char*)malloc(sizeof(char)*len+1);
-  free(pass);
   for(i=0;i<len;i++) pass[i]=rand()%26+'a';
   pass[i]=0;
 
   printf("%s\n",pass);
+  free(pass);
 
 }

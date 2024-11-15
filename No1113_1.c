@@ -11,7 +11,6 @@ int main(){
   printf("input");
   scanf("%d",&input);
   array=(int*)malloc(sizeof(int)*input);
-  free(array);
   for(int i=0;i<input;i++) array[i]=rand()%10;
   for(int i=0;i<input;i++) printf("array[%d]=%d\n",i,array[i]);
 
@@ -28,5 +27,6 @@ int main(){
   }
   for(int i=0;i<input;i++) printf("array[%d]=%d\n",i,array[i]);
 
+  free(array);
 
 }
