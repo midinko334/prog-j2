@@ -8,8 +8,8 @@ int main(){
   char *pass;
   srand((unsigned)time(NULL));
 
-  printf("length:");
-  scanf("%d",&len);
+  len=rand()%(32-8+1)+8;
+  printf("%d\n",len);
 
   if(!(8<=len&&len<=32)){
     printf("sorry. but I can't assist it.\n");

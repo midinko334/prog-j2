@@ -29,4 +29,7 @@ int main(){
     else printf("%s\n",name[m-1]);
   }
 
+  free(length);
+  for(int j=0;j<n;j++) free(name[j]);
+  free(name);
 }
