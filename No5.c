@@ -50,7 +50,7 @@ int main(){
   printf("sum=%d\n",sum);
 
   printf("(3)\n");
-  dum=(int*)malloc(sizeof(int)*(n*2-1));
+  dum=(int*)malloc(sizeof(int)*n);
   for(int i=0;i<n*2-1;i++){
     for(int j=0;j<=i;j++) if(j<n&&i-j<n) dum[j]=A[j][i-j];
     for(int j=0;j<=i;j++) if(j<n&&i-j<n) A[i-j][j]=dum[j];
