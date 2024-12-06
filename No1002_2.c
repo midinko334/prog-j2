@@ -43,7 +43,7 @@ int main(){
   wordcheck(gene);
 
   printf("(6)\n");
-  wordreplace(gene);
+  wordreplace2(gene);
 
   fclose(fp);
 
