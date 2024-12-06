@@ -53,7 +53,7 @@ int main(){
 				if (x == player_x && y == player_y){
 					printf("@");
 				}else{
-                    if(map[y][x] == 0){
+                                         if(map[y][x] == 0){
 						printf("#");
 					}else if (map[y][x] == 1){
 						printf(" ");
@@ -153,6 +153,7 @@ int main(){
                 if (map[py][px] == 4){
 		    printf("damaged:");
 		    hp-=rand()%200;
+                    map[player_y][player_x]=1;
                     }
                 if (map[py][px] == 5){
 			printf("脱出成功！！\n");

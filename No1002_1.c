@@ -24,9 +24,9 @@ int main(){
     else if(covid[j]=='G') G++;
     else if(covid[j]=='C') C++;
   }
-  printf("A:%d,%lf%\n",A,A/(double)max*100);
-  printf("T:%d,%lf%\n",T,T/(double)max*100);
-  printf("G:%d,%lf%\n",G,G/(double)max*100);
-  printf("C:%d,%lf%\n",C,C/(double)max*100);
+  printf("A:%d,%lf\n",A,A/(double)max*100);
+  printf("T:%d,%lf\n",T,T/(double)max*100);
+  printf("G:%d,%lf\n",G,G/(double)max*100);
+  printf("C:%d,%lf\n",C,C/(double)max*100);
 
 }
