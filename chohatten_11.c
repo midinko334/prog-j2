@@ -61,20 +61,21 @@ int main(){
 
     address[p]=(char*)malloc(sizeof(char)*(rlen+llen)+1);
 //    printf("%p\n",address[p]);
+    printf("%d,%d\n",p,llen);
 
     while(llen>i){
       random=rand()%3;
       if(random==2){
         for(int j=0;j<2;j++){
           if(llen>i){
-            address[p][i]=rand()%+26+'a';
+            address[p][i]=rand()%26+'a';
             i++;
           }
         }
       }
       else if(random==1){
         if(llen>i){
-          address[p][i]=rand()%+26+'a';
+          address[p][i]=rand()%26+'a';
           i++;
         }
       }
@@ -83,7 +84,7 @@ int main(){
       if(random==2){if(llen>i){address[p][i]='e';i++;}}
       if(random==3){if(llen>i){address[p][i]='i';i++;}}
       if(random==4){if(llen>i){address[p][i]='o';i++;}}
-      if(random==5){if(llen>i){address[p][i]='u';i++;}}
+      if(random==0){if(llen>i){address[p][i]='u';i++;}}
     }
 
     address[p][i]='@';
@@ -95,6 +96,7 @@ int main(){
         i++;
       }
     }
+    address[p][i]='\0';
   }
 //アドレス作成完了
 
