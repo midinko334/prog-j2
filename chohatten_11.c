@@ -61,7 +61,7 @@ int main(){
 
     address[p]=(char*)malloc(sizeof(char)*(rlen+llen)+1);
 //    printf("%p\n",address[p]);
-    printf("%d,%d\n",p,llen);
+//    printf("%d,%d\n",p,llen);
 
     while(llen>i){
       random=rand()%3;
