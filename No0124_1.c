@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define PLAYER 150000
+#define PLAYER 10
 #define NAME 8+1
-#define MODE 2
+#define MODE 1
 //0:攻撃力最大値のみ,1:攻撃力降順でソート,2:全ステータス最大のみ
 
 struct parameter {
