@@ -1,0 +1,95 @@
+int numOtherBalls = 10; // 他の球体の数
+float ballRadius = 20; // 球体の半径
+float moveSpeed = 3; // プレイヤーの移動速度
+float repelDistance = ballRadius * 2; // 反発距離
+float centerX, centerY; // ステージの中心座標
+
+class Ball {
+  PVector position;
+  PVector velocity;
+  color col;
+
+  Ball(float x, float y, color c) {
+    position = new PVector(x, y);
+    velocity = new PVector(0, 0);
+    col = c;
+  }
+
+  void update() {
+    position.add(velocity);
+  }
+
+  void display() {
+    fill(col);
+    ellipse(position.x, position.y, ballRadius * 2, ballRadius * 2);
+  }
+
+  boolean isOffScreen() {
+    return (position.x < 0 || position.x > width || position.y < 0 || position.y > height);
+  }
+}
+
+Ball player;
+Ball[] otherBalls = new Ball[numOtherBalls];
+
+void setup() {
+  size(800, 600);
+  centerX = width / 2;
+  centerY = height / 2;
+  player = new Ball(random(width), random(height), color(255, 0, 0));
+  for (int i = 0; i < numOtherBalls; i++) {
+    otherBalls[i] = new Ball(random(width), random(height), color(0, 0, 255));
+  }
+}
+
+void draw() {
+  background(255);
+
+  // プレイヤーの操作
+  PVector mousePos = new PVector(mouseX, mouseY);
+  PVector direction = PVector.sub(mousePos, player.position);
+  direction.setMag(moveSpeed);
+  player.velocity = direction;
+  player.update();
+  player.display();
+
+  // 他の球体の動作
+  for (int i = 0; i < numOtherBalls; i++) {
+    Ball other = otherBalls[i];
+
+    // プレイヤーとの衝突判定
+    float distToPlayer = PVector.dist(player.position, other.position);
+    if (distToPlayer < repelDistance) {
+      PVector repelDir = PVector.sub(other.position, player.position);
+      repelDir.setMag(moveSpeed);
+      other.velocity = repelDir;
+      // プレイヤーを少し後退させる
+      player.position.sub(repelDir);
+    } else {
+      // 中心に向かう動き
+      PVector centerDir = PVector.sub(new PVector(centerX, centerY), other.position);
+      float distToCenter = centerDir.mag();
+      if (distToCenter > ballRadius * 10) {
+        centerDir.setMag(moveSpeed / 2);
+        other.velocity = centerDir;
+      } else {
+        // 近くをランダムにさまよう
+        other.velocity = PVector.random2D();
+        other.velocity.setMag(moveSpeed / 2);
+      }
+    }
+
+    other.update();
+    other.display();
+
+    // ステージ外に出た球体を消滅させる
+    if (other.isOffScreen()) {
+      other.position = new PVector(random(width), random(height));
+    }
+  }
+
+  // プレイヤーがステージ外に出た場合、中央に戻す
+  if (player.isOffScreen()) {
+    player.position = new PVector(centerX, centerY);
+  }
+}
