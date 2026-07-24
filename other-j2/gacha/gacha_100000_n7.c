@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(void){
+char a,dum;
+int b,c,d,e,f;
+b=0;
+srand((unsigned int)time(NULL));
+while(1){
+    printf("\x1b[39m100000連ガチャを引きますか (Y/n)");
+    scanf("%c%c",&a,&dum);
+    if((a=='n')||(a=='N')) return 0;
+  for(int i=0;i<100000;i++){
+    b=rand();
+  if(b==0) printf("\x1b[38;5;178m*9  ");
+  else if(b%65536==0) printf("\x1b[38;5;21m*8  ");
+  else f=0;
+    }
+  printf("\n");
+}
+printf("\n");
+return 0;
+}
+
